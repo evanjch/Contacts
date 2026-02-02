@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacts</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        #contactsList div {
+            margin: 5px 0;
+        }
+
+        button {
+            display: block;
+            margin: 20px auto;
+            padding: 8px 16px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Contacts Database</h1>
+
+    <div id="contactsList"></div>
+
+    <button onclick="searchContact()">Search for a Contact</button>
+
+    <script>
+        const contacts = ["Arnold", "Sly", "Dwayne", "Vin", "JCVD", "Steven"];
+        const listDiv = document.getElementById("contactsList");
+
+        // Show contacts
+        for (let i = 0; i < contacts.length; i++) {
+            const contactDiv = document.createElement("div");
+            contactDiv.textContent = i + " - " + contacts[i];
+            listDiv.appendChild(contactDiv);
+        }
+
+        function searchContact() {
+            let again = true;
+            while (again) {
+                let input = prompt("Enter the slot number (0-5) of the contact:");
+                let slot = parseInt(input);
+
+                if (!isNaN(slot) && slot >= 0 && slot < contacts.length) {
+                    alert("You selected " + contacts[slot] + ".");
+                } else {
+                    alert("Name not found. Try again.");
+                    continue;
+                }
+
+                again = confirm("Do you want to select another contact?");
+            }
+        }
+    </script>
+</body>
+</html>
